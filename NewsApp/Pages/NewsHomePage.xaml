@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="NewsApp.Pages.NewsHomePage"
+    Title="News">
+
+    <Grid RowDefinitions="120,*">
+
+        <!-- Categories -->
+        <CollectionView
+            Grid.Row="0"
+            x:Name="CvCategories"
+            HeightRequest="120"
+            SelectionMode="Single"
+            SelectionChanged="CategorySelected">
+
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Horizontal" />
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.ItemTemplate>
+
+                <DataTemplate>
+
+                    <VerticalStackLayout
+                        Padding="10"
+                        HorizontalOptions="Center">
+
+                        <Image
+                            Source="{Binding ImageUrl}"
+                            WidthRequest="60"
+                            HeightRequest="60" />
+
+                        <Label
+                            Text="{Binding Name}"
+                            HorizontalTextAlignment="Center"
+                            HorizontalOptions="Center" />
+
+                    </VerticalStackLayout>
+
+                </DataTemplate>
+
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+        <!-- Breaking News -->
+        <CollectionView
+    Grid.Row="1"
+    x:Name="CvNews"
+    SelectionMode="Single"
+    SelectionChanged="NewsSelected">
+
+            <CollectionView.ItemTemplate>
+
+                <DataTemplate>
+
+                    <Frame
+                        Margin="10"
+                        Padding="10"
+                        BorderColor="LightGray"
+                        CornerRadius="10">
+
+                        <VerticalStackLayout Spacing="10">
+
+                            <Image
+                                Source="{Binding Image}"
+                                HeightRequest="220"
+                                Aspect="AspectFit" />
+
+                            <Label
+                                Text="{Binding Title}"
+                                FontSize="18"
+                                FontAttributes="Bold"
+                                LineBreakMode="WordWrap" />
+
+                        </VerticalStackLayout>
+
+                    </Frame>
+
+                </DataTemplate>
+
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>
